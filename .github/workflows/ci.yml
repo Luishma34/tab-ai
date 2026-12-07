@@ -6,8 +6,19 @@ permissions:
   contents: read
 
 jobs:
-  verificar:
+  verificacao:
+    name: ${{ matrix.nome }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: ESLint
+            comando: lint
+          - nome: Prettier
+            comando: format:check
+          - nome: Vitest
+            comando: test
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -15,9 +26,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-        id: instalar
-      - run: npm run lint
-      - run: npm run format:check
-        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
-      - run: npm test
-        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+      - run: npm run ${{ matrix.comando }}

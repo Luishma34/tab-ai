@@ -22,6 +22,8 @@ Página única "Em construção", ainda sem o conteúdo definitivo, feita em Nex
 - `npm run format`: formata os arquivos com Prettier
 - `npm run format:check`: confere a formatação sem alterar arquivos
 
+O hook de pre-commit (`.husky/pre-commit`) roda o `lint-staged`, que aplica ESLint e Prettier apenas nos arquivos em stage. A configuração fica na chave `lint-staged` do `package.json`.
+
 ## Estrutura
 
 - `app/layout.tsx`: layout raiz e metadados (título da página)

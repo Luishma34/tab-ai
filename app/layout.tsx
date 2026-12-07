@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 
-export const metadata: Metadata = { title: 'Lista de Nomes' }
+export const metadata: Metadata = { title: 'Em construção' }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (

@@ -1,6 +1,6 @@
 # tab-ai
 
-Página única com uma lista de nomes centralizada, feita em Next.js (App Router) e TypeScript.
+Página única "Em construção", ainda sem o conteúdo definitivo, feita em Next.js (App Router) e TypeScript.
 
 - Repositório (privado): https://github.com/Luishma34/tab-ai
 - Branch principal: `main`
@@ -18,11 +18,15 @@ Página única com uma lista de nomes centralizada, feita em Next.js (App Router
 - `npm run dev`: servidor de desenvolvimento em http://localhost:3000
 - `npm run build`: build de produção, incluindo a checagem de tipos
 - `npm start`: serve o build de produção
+- `npm run lint`: ESLint (configuração em `eslint.config.mjs`)
+- `npm run format`: formata os arquivos com Prettier
+- `npm run format:check`: confere a formatação sem alterar arquivos
 
 ## Estrutura
 
 - `app/layout.tsx`: layout raiz e metadados (título da página)
-- `app/page.tsx`: página inicial
+- `app/page.tsx`: página inicial; busca no servidor, a cada acesso, o total de publicações na API do TabNews
+- `app/confetti.tsx`: Client Component com a animação de confete (`react-confetti`)
 - `app/globals.css`: estilos globais e centralização
 
 ## Convenções

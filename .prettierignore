@@ -1,0 +1,4 @@
+# Arquivos gerados ou de terceiros
+.claude
+skills-lock.json
+next-env.d.ts
